@@ -7,35 +7,39 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Prompt', sans-serif; }
+    body { 
+      font-family: 'Prompt', sans-serif; 
+      background-color: #FAF8F5; /* พื้นหลังขาวครีมอุ่นๆ สบายตา */
+      color: #1C1917;
+    }
+    .gold-accent { color: #A67C2E; }
+    .gold-bg { background-color: #B48A3E; }
+    .gold-bg:hover { background-color: #9A732E; }
     .line-btn { background-color: #06C755; transition: all 0.2s ease; }
     .line-btn:hover { background-color: #05b04b; transform: translateY(-1px); }
+    .card-shadow { box-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.05); }
+    .card-shadow:hover { box-shadow: 0 10px 25px -5px rgba(180, 138, 62, 0.15); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="antialiased">
 
   <!-- =====================================================================
-       ⚙️ 1. ตั้งค่าร้านค้าและลิงก์ LINE OA ของคุณตรงนี้ (แก้แค่ส่วนนี้พอครับ!)
+       ⚙️ ตั้งค่าร้านค้าและลิงก์ LINE ของคุณตรงนี้
        ===================================================================== -->
   <script>
     const SHOP_CONFIG = {
       shopName: "SIAM ROYAL BETTA",
       tagline: "คัดสรรปลากัดสวยงามเกรดประกวดและพ่อแม่พันธุ์คุณภาพ ส่งตรงจากฟาร์ม",
-      
-      // 👉 ใส่ลิงก์ LINE OA ของร้านคุณตรงนี้ (เช่น "https://lin.ee/xxxxxxx" หรือ "https://line.me/ti/p/@yourshop")
       lineUrl: "https://lin.ee/YOUR_LINE_ID", 
-      
-      // 👉 ใส่ชื่อ LINE ID เพื่อโชว์ให้ลูกค้าเห็น (เช่น "@siamroyalbetta")
       lineIdDisplay: "@siamroyalbetta",
 
-      // 👉 รายการปลากัด (เพิ่ม/ลบ/แก้ไขราคาและรูปภาพได้ตรงนี้)
       fishList: [
         {
           id: "BT-01",
           name: "Super Red Halfmoon",
           category: "Halfmoon",
           price: 850,
-          status: "พร้อมส่ง", // "พร้อมส่ง" | "เกรดประกวด" | "จองแล้ว"
+          status: "พร้อมส่ง",
           age: "3.5 เดือน",
           size: "1.6 นิ้ว",
           gender: "ผู้",
@@ -105,14 +109,18 @@
       ]
     };
   </script>
-  <!-- ===================================================================== -->
 
   <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+  <header class="bg-white/95 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 id="header-shop-name" class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">SIAM ROYAL BETTA</h1>
-        <p id="header-tagline" class="text-xs md:text-sm text-slate-500">คัดสรรปลากัดสวยงามเกรดคุณภาพ</p>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl gold-bg text-white flex items-center justify-center font-bold text-lg shadow-xs">
+          ✦
+        </div>
+        <div>
+          <h1 id="header-shop-name" class="text-xl md:text-2xl font-bold text-stone-900 tracking-tight">SIAM ROYAL BETTA</h1>
+          <p id="header-tagline" class="text-xs md:text-sm text-stone-500">คัดสรรปลากัดสวยงามเกรดคุณภาพ</p>
+        </div>
       </div>
       <a id="header-line-btn" href="#" target="_blank" rel="noopener noreferrer"
          class="line-btn text-white text-sm font-medium px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-sm">
@@ -126,73 +134,68 @@
   <main class="max-w-6xl mx-auto px-4 py-8">
     
     <!-- Banner Info -->
-    <div class="bg-white border border-slate-200 rounded-2xl p-5 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
-      <div class="space-y-1">
-        <span class="inline-block bg-blue-50 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-md">รับประกันการจัดส่ง 100%</span>
-        <h2 class="text-lg font-semibold text-slate-900">วิธีสั่งซื้อปลากัดกับทางฟาร์ม</h2>
-        <p class="text-sm text-slate-600">กดปุ่ม <strong>"สั่งซื้อผ่าน LINE"</strong> ที่ตัวปลาที่ชอบ ระบบจะคัดลอกรหัสปลาให้อัตโนมัติ แล้วกดวางส่งในแชท LINE เพื่อแจ้งที่อยู่จัดส่งได้เลยครับ</p>
+    <div class="bg-gradient-to-r from-amber-50/90 via-white to-stone-50 border border-amber-200/70 rounded-2xl p-6 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 card-shadow">
+      <div class="space-y-1.5">
+        <span class="inline-block bg-amber-100/80 text-amber-900 text-xs font-semibold px-3 py-1 rounded-full">✦ รับประกันการจัดส่ง 100%</span>
+        <h2 class="text-lg font-bold text-stone-900">วิธีสั่งซื้อปลากัดกับทางฟาร์ม</h2>
+        <p class="text-sm text-stone-600">กดปุ่ม <strong>"สั่งซื้อผ่าน LINE"</strong> ที่ตัวปลาที่ชอบ ระบบจะคัดลอกรหัสปลาให้อัตโนมัติ แล้วกดวางส่งในแชท LINE เพื่อแจ้งที่อยู่จัดส่งได้เลยครับ</p>
       </div>
-      <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 shrink-0">
+      <div class="text-xs text-stone-600 bg-white/90 p-3.5 rounded-xl border border-stone-200/70 shrink-0 leading-relaxed">
         📦 จัดส่งทั่วประเทศ (แพ็กออกซิเจนอย่างดี)<br>
         🎥 ขอดูคลิปวิดีโอเพิ่มเติมทางแชทได้ครับ
       </div>
     </div>
 
     <!-- Category Filter -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6" id="filter-container">
-      <!-- Filter buttons injected by JS -->
-    </div>
+    <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6" id="filter-container"></div>
 
     <!-- Product Grid -->
-    <div id="fish-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Fish cards injected by JS -->
-    </div>
+    <div id="fish-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
   <!-- Order / Detail Modal -->
-  <div id="order-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100">
-      <div class="relative h-64 bg-slate-100">
+  <div id="order-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-stone-200">
+      <div class="relative h-64 bg-stone-100">
         <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
-        <button onclick="closeModal()" class="absolute top-3 right-3 bg-white/90 hover:bg-white text-slate-800 w-9 h-9 rounded-full flex items-center justify-center shadow-md font-bold">✕</button>
-        <span id="modal-code" class="absolute bottom-3 left-3 bg-slate-900/85 text-white text-xs font-semibold px-3 py-1 rounded-lg"></span>
+        <button onclick="closeModal()" class="absolute top-3 right-3 bg-white/95 hover:bg-white text-stone-800 w-9 h-9 rounded-full flex items-center justify-center shadow-md font-bold">✕</button>
+        <span id="modal-code" class="absolute bottom-3 left-3 bg-stone-900/85 text-amber-200 text-xs font-semibold px-3 py-1 rounded-lg border border-amber-500/30"></span>
       </div>
       
       <div class="p-6">
         <div class="flex items-start justify-between gap-2 mb-2">
           <div>
-            <span id="modal-category" class="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-0.5 rounded"></span>
-            <h3 id="modal-name" class="text-xl font-bold text-slate-900 mt-1"></h3>
+            <span id="modal-category" class="text-xs font-semibold gold-accent bg-amber-50 px-2.5 py-0.5 rounded-md border border-amber-200/60"></span>
+            <h3 id="modal-name" class="text-xl font-bold text-stone-900 mt-1.5"></h3>
           </div>
           <div class="text-right">
-            <span id="modal-price" class="text-2xl font-bold text-slate-900"></span>
+            <span id="modal-price" class="text-2xl font-bold gold-accent"></span>
           </div>
         </div>
 
-        <p id="modal-desc" class="text-sm text-slate-600 mb-4 leading-relaxed"></p>
+        <p id="modal-desc" class="text-sm text-stone-600 mb-4 leading-relaxed"></p>
 
-        <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl text-center text-xs mb-5 border border-slate-100">
+        <div class="grid grid-cols-3 gap-2 bg-[#FAF8F5] p-3 rounded-xl text-center text-xs mb-5 border border-stone-200/70">
           <div>
-            <span class="text-slate-400 block">เพศ</span>
-            <strong id="modal-gender" class="text-slate-700 font-semibold"></strong>
+            <span class="text-stone-400 block">เพศ</span>
+            <strong id="modal-gender" class="text-stone-800 font-semibold"></strong>
           </div>
-          <div class="border-x border-slate-200">
-            <span class="text-slate-400 block">อายุ</span>
-            <strong id="modal-age" class="text-slate-700 font-semibold"></strong>
+          <div class="border-x border-stone-200">
+            <span class="text-stone-400 block">อายุ</span>
+            <strong id="modal-age" class="text-stone-800 font-semibold"></strong>
           </div>
           <div>
-            <span class="text-slate-400 block">ขนาด</span>
-            <strong id="modal-size" class="text-slate-700 font-semibold"></strong>
+            <span class="text-stone-400 block">ขนาด</span>
+            <strong id="modal-size" class="text-stone-800 font-semibold"></strong>
           </div>
         </div>
 
-        <!-- Auto-generated Message Box -->
         <div class="mb-4">
-          <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
-            <span>ข้อความสั่งซื้อ (ระบบคัดลอกให้อัตโนมัติเมื่อกดปุ่มด้านล่าง)</span>
-            <button onclick="copyMessageOnly()" id="copy-btn-text" class="text-blue-600 hover:underline font-medium">คัดลอกข้อความ</button>
+          <div class="flex items-center justify-between text-xs text-stone-500 mb-1.5">
+            <span>ข้อความสั่งซื้อ (คัดลอกให้อัตโนมัติเมื่อกดปุ่มด้านล่าง)</span>
+            <button onclick="copyMessageOnly()" class="gold-accent hover:underline font-semibold">คัดลอกข้อความ</button>
           </div>
-          <textarea id="order-message-box" rows="3" readonly class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-700 focus:outline-none"></textarea>
+          <textarea id="order-message-box" rows="3" readonly class="w-full text-xs bg-[#FAF8F5] border border-stone-200 rounded-xl p-3 text-stone-700 focus:outline-none"></textarea>
         </div>
 
         <a id="modal-line-action" href="#" target="_blank" rel="noopener noreferrer" onclick="copyMessageOnly()"
@@ -205,12 +208,11 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-stone-900 text-amber-100 text-sm px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 border border-amber-500/30">
     ✅ คัดลอกรหัสปลาแล้ว! กดวางในแชท LINE ได้เลย
   </div>
 
   <script>
-    // Apply Shop Config
     document.getElementById('header-shop-name').textContent = SHOP_CONFIG.shopName;
     document.getElementById('header-tagline').textContent = SHOP_CONFIG.tagline;
     document.getElementById('header-line-id').textContent = SHOP_CONFIG.lineIdDisplay;
@@ -225,8 +227,8 @@
         <button onclick="setCategory('${cat}')"
           class="px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
             currentCategory === cat
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+              ? 'gold-bg text-white shadow-xs'
+              : 'bg-white text-stone-600 border border-stone-200 hover:border-amber-300 hover:text-stone-900'
           }">
           ${cat}
         </button>
@@ -240,8 +242,8 @@
     }
 
     function getStatusBadge(status) {
-      if (status === 'จองแล้ว') return 'bg-slate-100 text-slate-500';
-      if (status === 'เกรดประกวด') return 'bg-amber-50 text-amber-700 border border-amber-200';
+      if (status === 'จองแล้ว') return 'bg-stone-100 text-stone-500 border border-stone-200';
+      if (status === 'เกรดประกวด') return 'bg-amber-50 text-amber-800 border border-amber-300';
       return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
     }
 
@@ -254,85 +256,4 @@
       grid.innerHTML = filtered.map(fish => {
         const isSold = fish.status === 'จองแล้ว';
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col">
-            <div class="relative h-60 bg-slate-100 cursor-pointer group" onclick="openModal('${fish.id}')">
-              <img src="${fish.image}" alt="${fish.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${isSold ? 'opacity-60 grayscale-[40%]' : ''}">
-              <span class="absolute top-3 left-3 bg-slate-900/85 text-white text-xs font-semibold px-2.5 py-1 rounded-lg">#${fish.id}</span>
-              <span class="absolute top-3 right-3 text-xs font-semibold px-2.5 py-1 rounded-lg ${getStatusBadge(fish.status)}">${fish.status}</span>
-            </div>
-            
-            <div class="p-5 flex-1 flex flex-col">
-              <div class="text-xs font-medium text-blue-700 mb-1">${fish.category}</div>
-              <h3 class="text-lg font-bold text-slate-900 mb-1 cursor-pointer hover:text-blue-700" onclick="openModal('${fish.id}')">${fish.name}</h3>
-              <p class="text-xs text-slate-500 mb-4">เพศ${fish.gender} • อายุ ${fish.age} • ขนาด ${fish.size}</p>
-              
-              <div class="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                <div>
-                  <span class="text-xs text-slate-400 block">ราคา</span>
-                  <span class="text-xl font-bold text-slate-900">฿${fish.price.toLocaleString()}</span>
-                </div>
-                
-                ${isSold
-                  ? `<button disabled class="bg-slate-100 text-slate-400 text-sm font-medium px-4 py-2.5 rounded-xl cursor-not-allowed">ติดจองแล้ว</button>`
-                  : `<button onclick="openModal('${fish.id}')" class="line-btn text-white text-sm font-medium px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-xs">
-                      <span>สั่งซื้อผ่าน LINE</span>
-                    </button>`
-                }
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openModal(id) {
-      const fish = SHOP_CONFIG.fishList.find(f => f.id === id);
-      if (!fish) return;
-
-      document.getElementById('modal-img').src = fish.image;
-      document.getElementById('modal-code').textContent = `รหัสปลา #${fish.id}`;
-      document.getElementById('modal-category').textContent = fish.category;
-      document.getElementById('modal-name').textContent = fish.name;
-      document.getElementById('modal-price').textContent = `฿${fish.price.toLocaleString()}`;
-      document.getElementById('modal-desc').textContent = fish.desc;
-      document.getElementById('modal-gender').textContent = fish.gender;
-      document.getElementById('modal-age').textContent = fish.age;
-      document.getElementById('modal-size').textContent = fish.size;
-
-      const msg = `สวัสดีครับ สนใจสั่งซื้อปลากัด\n• รหัส: #${fish.id}\n• สายพันธุ์: ${fish.name}\n• ราคา: ${fish.price.toLocaleString()} บาท\nยังว่างอยู่ไหมครับ?`;
-      document.getElementById('order-message-box').value = msg;
-      document.getElementById('modal-line-action').href = SHOP_CONFIG.lineUrl;
-
-      const modal = document.getElementById('order-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('order-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function copyMessageOnly() {
-      const box = document.getElementById('order-message-box');
-      box.select();
-      box.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(box.value);
-
-      const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 3000);
-    }
-
-    // Close modal when clicking outside
-    document.getElementById('order-modal').addEventListener('click', function(e) {
-      if (e.target === this) closeModal();
-    });
-
-    // Init
-    renderFilters();
-    renderFish();
-  </script>
-</body>
-</html>
+          <div class="bg-white rounded-2xl border border-stone-200/80
