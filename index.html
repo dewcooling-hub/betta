@@ -13,16 +13,6 @@
                 extend: {
                     fontFamily: {
                         sans: ['Prompt', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            navy: '#0F172A',
-                            ocean: '#1E3A8A',
-                            gold: '#D97706',
-                            emerald: '#059669',
-                            line: '#06C755',
-                            lineHover: '#05b34c'
-                        }
                     }
                 }
             }
@@ -30,9 +20,37 @@
     </script>
     <style>
         body {
-            background-color: #F4F7FB;
-            background-image: radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.06) 0px, transparent 50%),
-                              radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.06) 0px, transparent 50%);
+            background-color: #EEF4FB;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.15), transparent 34%),
+                radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.10), transparent 40%);
+        }
+        .betta-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .betta-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 32px -12px rgba(15, 23, 42, 0.18);
+            border-color: #3B82F6;
+        }
+        .shine-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shine-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+        }
+        .shine-btn:hover::after {
+            left: 140%;
         }
     </style>
 </head>
@@ -46,8 +64,10 @@
         shopName: "SIAM ROYAL BETTA",
         tagline: "ฟาร์มปลากัดสวยงามคัดเกรด • ถ่ายจากตัวจริง 100%",
         
-        // 👉 ลิงก์ LINE และ LINE ID ของคุณ (ใส่ค่าเดิมของคุณไว้ให้แล้วครับ)
+        // 👉 ใส่ลิงก์ LINE OA หรือ LINE ส่วนตัวของคุณตรงนี้
         lineUrl: "https://line.me/ti/p/nQpKqBILm3", 
+        
+        // 👉 ใส่ LINE ID เพื่อโชว์ให้ลูกค้าเห็นและกดคัดลอกได้
         lineIdDisplay: "dewcooling",
 
         // 👉 ข้อมูลติดต่อเพิ่มเติมในหน้า "ติดต่อและการเคลม"
@@ -167,40 +187,40 @@
 </script>
 <!-- ===================================================================== -->
 
-<!-- ==================== 2. TOP NAVIGATION BAR (โทนสีน้ำเงินครามเข้มตัดทอง) ==================== -->
-<header class="sticky top-0 z-40 bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white border-b border-amber-400/30 shadow-lg">
+<!-- ==================== 2. TOP NAVIGATION BAR (สลับ 3 หน้าหลัก) ==================== -->
+<header class="sticky top-0 z-40 bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 text-white border-b-2 border-amber-400/70 shadow-lg">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex items-center justify-between h-16 sm:h-20">
             <!-- Brand Logo -->
             <button onclick="switchPage('home')" class="flex items-center gap-3 text-left group cursor-pointer">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-slate-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
                     <i class="fa-solid fa-fish-fins text-lg"></i>
                 </div>
                 <div>
                     <span id="nav-shop-name" class="font-bold text-base sm:text-xl tracking-tight text-white block leading-none">
                         SIAM ROYAL BETTA
                     </span>
-                    <span id="nav-tagline" class="text-[11px] sm:text-xs text-amber-300/90 block mt-1">
+                    <span id="nav-tagline" class="text-[11px] sm:text-xs text-amber-300 block mt-1">
                         ฟาร์มปลากัดสวยงามคัดเกรด
                     </span>
                 </div>
             </button>
 
             <!-- Desktop Navigation Tabs (3 หน้าหลัก) -->
-            <nav class="hidden md:flex items-center gap-2 bg-white/10 backdrop-blur-xs p-1.5 rounded-2xl border border-white/15">
-                <button onclick="switchPage('home')" id="tab-home" class="nav-tab px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-sm">
+            <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-blue-700/60">
+                <button onclick="switchPage('home')" id="tab-home" class="nav-tab px-5 py-2 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 shadow-sm">
                     <i class="fa-solid fa-house mr-1.5"></i>หน้าหลัก
                 </button>
-                <button onclick="switchPage('strains')" id="tab-strains" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-slate-200 hover:text-white hover:bg-white/10">
+                <button onclick="switchPage('strains')" id="tab-strains" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-blue-100 hover:text-white hover:bg-blue-800/60 cursor-pointer">
                     <i class="fa-solid fa-fish mr-1.5"></i>สายพันธุ์ปลากัด
                 </button>
-                <button onclick="switchPage('contact')" id="tab-contact" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-slate-200 hover:text-white hover:bg-white/10">
+                <button onclick="switchPage('contact')" id="tab-contact" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-blue-100 hover:text-white hover:bg-blue-800/60 cursor-pointer">
                     <i class="fa-solid fa-shield-heart mr-1.5"></i>ติดต่อและการเคลม
                 </button>
             </nav>
 
             <!-- Quick LINE Button -->
-            <a id="nav-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-[#06C755] hover:bg-[#05b34c] text-white font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md shadow-emerald-950/40 transition-all active:scale-95">
+            <a id="nav-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="shine-btn flex items-center gap-2 bg-[#06C755] hover:bg-[#05b34c] text-white font-bold px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-md transition-all active:scale-95">
                 <i class="fa-brands fa-line text-lg sm:text-xl"></i>
                 <span class="hidden sm:inline">แอดไลน์ร้าน</span>
                 <span class="sm:hidden">LINE</span>
@@ -212,10 +232,10 @@
             <button onclick="switchPage('home')" id="mob-tab-home" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-bold text-center transition-all bg-amber-400 text-slate-950">
                 หน้าหลัก
             </button>
-            <button onclick="switchPage('strains')" id="mob-tab-strains" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-white/10 text-slate-200">
+            <button onclick="switchPage('strains')" id="mob-tab-strains" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-blue-900/70 text-blue-100">
                 สายพันธุ์ปลากัด
             </button>
-            <button onclick="switchPage('contact')" id="mob-tab-contact" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-white/10 text-slate-200">
+            <button onclick="switchPage('contact')" id="mob-tab-contact" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-blue-900/70 text-blue-100">
                 ติดต่อและการเคลม
             </button>
         </nav>
@@ -230,27 +250,27 @@
          ================================================================= -->
     <section id="page-home" class="page-section space-y-12 sm:space-y-16">
         
-        <!-- 1.1 แบนเนอร์ต้อนรับไล่เฉดสีน้ำเงินครามตัดทอง -->
-        <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl border border-blue-800/60 overflow-hidden shadow-xl">
+        <!-- 1.1 แบนเนอร์ต้อนรับ -->
+        <div class="bg-gradient-to-br from-slate-950 via-blue-950 to-sky-950 text-white rounded-3xl border border-blue-700/60 overflow-hidden shadow-xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
                 <div class="lg:col-span-6 p-6 sm:p-10 space-y-5">
-                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
                         พร้อมส่งทั่วประเทศ • รับประกันระหว่างขนส่ง 100%
                     </span>
                     <h1 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
                         ปลากัดสวยงามคัดเกรด <br>
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">ภาพถ่ายจากตัวจริงทุกตัว</span>
                     </h1>
-                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed">
                         เลือกชมรูปภาพขนาดใหญ่ชัดเจน มีรหัสกำกับทุกตัว ถูกใจตัวไหนกดปุ่มสั่งซื้อผ่าน LINE ได้ทันที ไม่ต้องสมัครสมาชิก
                     </p>
                     <div class="flex flex-wrap gap-3 pt-1">
-                        <button onclick="switchPage('strains')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer">
+                        <button onclick="switchPage('strains')" class="shine-btn px-6 py-3 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-bold text-sm shadow-lg transition-all flex items-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-images"></i>
                             <span>ดูสายพันธุ์ปลากัดทั้งหมด</span>
                         </button>
-                        <a href="#home-shipping" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition-all flex items-center gap-2">
+                        <a href="#home-shipping" class="px-5 py-3 rounded-xl bg-blue-900/70 hover:bg-blue-800 text-white border border-blue-500/40 font-semibold text-sm transition-all flex items-center gap-2">
                             <i class="fa-solid fa-truck-fast text-amber-300"></i>
                             <span>ดูวิธีจัดส่ง</span>
                         </a>
@@ -265,44 +285,40 @@
                         onerror="this.src='https://placehold.co/900x600/0f172a/fbbf24?text=SIAM+ROYAL+BETTA'"
                         class="w-full h-full object-cover"
                     >
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent lg:hidden"></div>
-                    <div class="absolute bottom-4 right-4 bg-slate-950/85 backdrop-blur-xs text-amber-200 text-xs px-3.5 py-2 rounded-xl border border-amber-400/30">
+                    <div class="absolute bottom-4 right-4 bg-slate-950/90 text-amber-300 text-xs font-semibold px-3.5 py-2 rounded-xl border border-amber-400/40 shadow-md">
                         📸 ถ่ายจากปลาจริงในฟาร์ม 100%
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 1.2 ส่วน "ตัวอย่างปลา" (แสดง 4 ตัวแรก เน้นรูปใหญ่) -->
+        <!-- 1.2 ส่วน "ตัวอย่างปลา" -->
         <div class="space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-blue-200/80 pb-4">
                 <div>
-                    <span class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md uppercase tracking-wider">FEATURED BETTA</span>
+                    <span class="text-xs font-bold text-blue-800 bg-blue-100 border border-blue-300 px-2.5 py-0.5 rounded-md uppercase tracking-wider">FEATURED BETTA</span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">ตัวอย่างปลากัดพร้อมส่ง</h2>
-                    <p class="text-sm text-slate-500 mt-1">คลิกที่รูปภาพเพื่อขยายดูรายละเอียด หรือกดสั่งซื้อผ่าน LINE ได้เลยครับ</p>
+                    <p class="text-sm text-slate-600 mt-1">คลิกที่รูปภาพเพื่อขยายดูรายละเอียด หรือกดสั่งซื้อผ่าน LINE ได้เลยครับ</p>
                 </div>
-                <button onclick="switchPage('strains')" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-2 cursor-pointer">
+                <button onclick="switchPage('strains')" class="shine-btn self-start sm:self-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 text-white text-sm font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer">
                     <span>ดูปลาทั้งหมด (<span id="total-fish-count">8</span> ตัว)</span>
-                    <i class="fa-solid fa-arrow-right"></i>
+                    <i class="fa-solid fa-arrow-right text-amber-300"></i>
                 </button>
             </div>
 
-            <!-- Grid ตัวอย่างปลา 4 ตัว -->
-            <div id="home-sample-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                <!-- Rendered by JS -->
-            </div>
+            <div id="home-sample-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
 
             <div class="text-center pt-2">
-                <button onclick="switchPage('strains')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-slate-900 to-blue-950 hover:from-blue-900 hover:to-blue-800 text-white shadow-md font-bold text-base transition-all cursor-pointer">
-                    ดูปลากัดทุกสายพันธุ์เพิ่มเติม <i class="fa-solid fa-arrow-right ml-2 text-amber-400"></i>
+                <button onclick="switchPage('strains')" class="shine-btn w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 hover:from-blue-900 hover:to-indigo-900 text-white border border-amber-400/40 shadow-lg font-bold text-base transition-all cursor-pointer">
+                    ดูปลากัดทุกสายพันธุ์เพิ่มเติม <i class="fa-solid fa-arrow-right ml-2 text-amber-300"></i>
                 </button>
             </div>
         </div>
 
         <!-- 1.3 ส่วน "วิธีจัดส่ง" -->
-        <div id="home-shipping" class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-md space-y-8">
+        <div id="home-shipping" class="bg-white rounded-3xl border border-blue-200/90 p-6 sm:p-10 shadow-md space-y-8">
             <div class="text-center max-w-2xl mx-auto space-y-2">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold uppercase tracking-wider">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider">
                     SHIPPING & PACKING
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">วิธีจัดส่งและขั้นตอนการแพ็กปลา</h2>
@@ -310,8 +326,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <!-- ขั้นตอน 1 -->
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-blue-50/70 to-white border border-blue-100 space-y-3">
+                <div class="p-5 rounded-2xl bg-gradient-to-b from-blue-50 to-white border border-blue-200/80 space-y-3">
                     <div class="w-11 h-11 rounded-xl bg-blue-900 text-amber-300 flex items-center justify-center font-bold text-lg shadow-xs">
                         1
                     </div>
@@ -321,8 +336,7 @@
                     </p>
                 </div>
 
-                <!-- ขั้นตอน 2 -->
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-emerald-50/70 to-white border border-emerald-100 space-y-3">
+                <div class="p-5 rounded-2xl bg-gradient-to-b from-emerald-50 to-white border border-emerald-200/80 space-y-3">
                     <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-xs">
                         2
                     </div>
@@ -332,8 +346,7 @@
                     </p>
                 </div>
 
-                <!-- ขั้นตอน 3 -->
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-amber-50/70 to-white border border-amber-100 space-y-3">
+                <div class="p-5 rounded-2xl bg-gradient-to-b from-amber-50 to-white border border-amber-200/80 space-y-3">
                     <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold text-lg shadow-xs">
                         3
                     </div>
@@ -343,8 +356,7 @@
                     </p>
                 </div>
 
-                <!-- ขั้นตอน 4 -->
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-sky-50/70 to-white border border-sky-100 space-y-3">
+                <div class="p-5 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-sky-200/80 space-y-3">
                     <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold text-lg shadow-xs">
                         4
                     </div>
@@ -355,10 +367,9 @@
                 </div>
             </div>
 
-            <!-- แถบสรุปค่าส่ง -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border border-emerald-300 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3 text-center sm:text-left">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0 hidden sm:flex">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0 hidden sm:flex shadow-xs">
                         <i class="fa-solid fa-box-open"></i>
                     </div>
                     <div>
@@ -366,7 +377,7 @@
                         <p class="text-xs sm:text-sm text-slate-600">สั่งกี่ตัวก็ค่าส่งราคาเดียว พร้อมรับประกันการเคลม 100% หากปลาเสียหายระหว่างจัดส่ง</p>
                     </div>
                 </div>
-                <button onclick="switchPage('contact')" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-900 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                <button onclick="switchPage('contact')" class="shrink-0 px-4 py-2.5 rounded-xl bg-blue-950 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
                     อ่านเงื่อนไขการเคลม <i class="fa-solid fa-chevron-right ml-1 text-amber-300"></i>
                 </button>
             </div>
@@ -374,43 +385,36 @@
     </section>
 
     <!-- =================================================================
-         PAGE 2: สายพันธุ์ปลากัด (แคตตาล็อกรวมปลาทั้งหมด + กรองสายพันธุ์ + เน้นรูปใหญ่)
+         PAGE 2: สายพันธุ์ปลากัด
          ================================================================= -->
     <section id="page-strains" class="page-section hidden space-y-8">
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-md space-y-6">
+        <div class="bg-white rounded-3xl border border-blue-200/90 p-6 sm:p-8 shadow-md space-y-6">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <span class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md uppercase tracking-wider">ALL STRAINS CATALOG</span>
+                    <span class="text-xs font-bold text-blue-800 bg-blue-100 border border-blue-300 px-2.5 py-0.5 rounded-md uppercase tracking-wider">ALL STRAINS CATALOG</span>
                     <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1.5">สายพันธุ์ปลากัดทั้งหมด</h1>
                     <p class="text-sm text-slate-600 mt-1">เลือกกดกรองตามสายพันธุ์ที่ต้องการ กดที่รูปภาพเพื่อขยายดูรายละเอียดเต็มๆ</p>
                 </div>
-                <div class="text-xs text-slate-600 bg-amber-50/80 px-4 py-2.5 rounded-xl border border-amber-200">
+                <div class="text-xs text-slate-700 bg-amber-50 px-4 py-2.5 rounded-xl border border-amber-300">
                     💡 สถานะ <strong class="text-emerald-700">พร้อมส่ง</strong> / <strong class="text-amber-700">เกรดประกวด</strong> สามารถกดสั่งซื้อทาง LINE ได้ทันที
                 </div>
             </div>
 
-            <!-- ปุ่มกรองสายพันธุ์ -->
-            <div id="strain-filter-bar" class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-                <!-- Rendered by JS -->
-            </div>
+            <div id="strain-filter-bar" class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100"></div>
         </div>
 
-        <!-- Grid แสดงปลาทั้งหมด -->
-        <div id="all-strains-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            <!-- Rendered by JS -->
-        </div>
+        <div id="all-strains-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
     </section>
 
     <!-- =================================================================
-         PAGE 3: ติดต่อและการเคลม (ช่องทางติดต่อ LINE + เงื่อนไขรับประกัน DOA)
+         PAGE 3: ติดต่อและการเคลม
          ================================================================= -->
     <section id="page-contact" class="page-section hidden space-y-8">
         
-        <!-- 3.1 กล่องติดต่อสั่งซื้อผ่าน LINE -->
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-md">
+        <div class="bg-white rounded-3xl border border-blue-200/90 p-6 sm:p-10 shadow-md">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-5">
-                    <span class="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 border border-blue-300 text-blue-900 text-xs font-bold">
                         CONTACT US • ติดต่อฟาร์มโดยตรง
                     </span>
                     <h1 class="text-2xl sm:text-4xl font-bold text-slate-900">ช่องทางสั่งซื้อและสอบถาม</h1>
@@ -418,9 +422,8 @@
                         สามารถทักแชท LINE เพื่อแจ้งรหัสปลา ขอดูคลิปวิดีโอเพิ่มเติม หรือปรึกษาวิธีการเลี้ยงได้เลยครับ แอดมินฟาร์มตอบเองทุกแชท
                     </p>
 
-                    <!-- ข้อมูลติดต่อ -->
                     <div class="space-y-3 pt-2 text-sm sm:text-base">
-                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
                             <div class="w-10 h-10 rounded-xl bg-[#06C755] text-white flex items-center justify-center text-xl shrink-0">
                                 <i class="fa-brands fa-line"></i>
                             </div>
@@ -428,20 +431,20 @@
                                 <span class="text-xs text-slate-500 block">LINE ID ร้าน</span>
                                 <strong id="contact-line-id" class="text-slate-900 font-bold text-base sm:text-lg">dewcooling</strong>
                             </div>
-                            <button onclick="copyLineId()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-900 text-slate-800 hover:text-white border border-slate-300 text-xs font-semibold transition-colors cursor-pointer">
+                            <button onclick="copyLineId()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-blue-950 text-slate-800 hover:text-white border border-slate-300 text-xs font-semibold transition-colors cursor-pointer">
                                 <i class="fa-regular fa-copy mr-1"></i>คัดลอก ID
                             </button>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100 flex items-center gap-3">
-                                <i class="fa-solid fa-clock text-blue-700 text-lg"></i>
+                            <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200 flex items-center gap-3">
+                                <i class="fa-solid fa-clock text-blue-800 text-lg"></i>
                                 <div>
                                     <span class="text-xs text-slate-500 block">เวลาทำการ</span>
                                     <span id="contact-hours" class="text-sm font-semibold text-slate-900">09.00 - 22.00 น. ทุกวัน</span>
                                 </div>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-100 flex items-center gap-3">
+                            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center gap-3">
                                 <i class="fa-solid fa-location-dot text-amber-600 text-lg"></i>
                                 <div>
                                     <span class="text-xs text-slate-500 block">ที่ตั้งฟาร์ม</span>
@@ -452,28 +455,26 @@
                     </div>
                 </div>
 
-                <!-- ปุ่มแอดไลน์ขนาดใหญ่ -->
-                <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 text-center space-y-5 border border-blue-800/60 shadow-lg">
+                <div class="lg:col-span-5 bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 text-center space-y-5 border border-amber-400/30 shadow-lg">
                     <div class="w-16 h-16 rounded-2xl bg-[#06C755] text-white flex items-center justify-center text-4xl mx-auto shadow-lg">
                         <i class="fa-brands fa-line"></i>
                     </div>
                     <div class="space-y-1.5">
                         <h2 class="text-xl font-bold">แชทสั่งซื้อผ่าน LINE ทันที</h2>
-                        <p class="text-xs sm:text-sm text-slate-300">กดปุ่มด้านล่างเพื่อเปิดแอป LINE และเริ่มพูดคุยกับทางฟาร์มได้เลย</p>
+                        <p class="text-xs sm:text-sm text-blue-100/85">กดปุ่มด้านล่างเพื่อเปิดแอป LINE และเริ่มพูดคุยกับทางฟาร์มได้เลย</p>
                     </div>
-                    <a id="contact-big-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02]">
+                    <a id="contact-big-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="shine-btn w-full py-4 px-6 rounded-2xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02]">
                         <i class="fa-brands fa-line text-2xl"></i>
                         <span>เปิดแชท LINE ร้าน</span>
                     </a>
-                    <p class="text-xs text-amber-300/90">
+                    <p class="text-xs text-amber-300">
                         Facebook: <span id="contact-fb-name" class="text-white">Siam Royal Betta Farm</span>
                     </p>
                 </div>
             </div>
         </div>
 
-        <!-- 3.2 กรอบเงื่อนไข "การรับประกันและการเคลมสินค้า (DOA)" -->
-        <div class="bg-white rounded-3xl border-2 border-blue-900 p-6 sm:p-10 shadow-md space-y-6">
+        <div class="bg-white rounded-3xl border-2 border-blue-950 p-6 sm:p-10 shadow-md space-y-6">
             <div class="flex items-start gap-4 border-b border-slate-200 pb-5">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm">
                     <i class="fa-solid fa-shield-check"></i>
@@ -486,7 +487,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- ขั้นตอนการเคลม -->
                 <div class="space-y-4">
                     <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
                         <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
@@ -508,8 +508,7 @@
                     </ul>
                 </div>
 
-                <!-- กรณีที่ไม่รับเคลม -->
-                <div class="space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <div class="space-y-4 bg-blue-50/50 p-5 rounded-2xl border border-blue-200/70">
                     <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
                         <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-bold">!</span>
                         กรณีที่อยู่นอกเหนือการรับประกัน
@@ -519,7 +518,7 @@
                         <li>• แจ้งเรื่องหลังจากเซ็นรับพัสดุเกิน 1 ชั่วโมง หรือนำปลาลงตู้/โหลเลี้ยงของลูกค้าไปแล้ว</li>
                         <li>• กรณีเลื่อนรับพัสดุกับทางขนส่ง ทำให้พัสดุตกค้างเกินกำหนดจัดส่งปกติ</li>
                     </ul>
-                    <div class="pt-2 border-t border-slate-200 text-xs text-slate-500">
+                    <div class="pt-2 border-t border-blue-200/70 text-xs text-slate-600">
                         💡 <strong>คำแนะนำเมื่อได้รับปลา:</strong> นำถุงปลาลอยในน้ำพักไว้ประมาณ 15-20 นาที เพื่อปรับอุณหภูมิให้เท่ากันก่อนปล่อยปลาลงโหลเลี้ยงครับ
                     </div>
                 </div>
@@ -530,7 +529,7 @@
 </main>
 
 <!-- ==================== FOOTER ==================== -->
-<footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-8 mt-12">
+<footer class="bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 text-blue-200/80 border-t border-amber-400/30 py-8 mt-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
         <div>
             <strong id="footer-shop-name" class="text-white">SIAM ROYAL BETTA</strong> — ฟาร์มปลากัดสวยงามคัดเกรด
@@ -545,8 +544,7 @@
 
 <!-- ==================== MODAL: ดูรูปใหญ่ & สั่งซื้อผ่าน LINE ==================== -->
 <div id="fish-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col">
-        <!-- Modal Top Bar -->
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-blue-200 max-h-[92vh] flex flex-col">
         <div class="px-5 py-3.5 bg-gradient-to-r from-slate-950 to-blue-950 text-white flex items-center justify-between shrink-0">
             <div class="flex items-center gap-2.5">
                 <span id="modal-id-badge" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">#BT-01</span>
@@ -557,9 +555,7 @@
             </button>
         </div>
 
-        <!-- Modal Body -->
         <div class="overflow-y-auto p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
-            <!-- รูปภาพขนาดใหญ่ -->
             <div class="md:col-span-7 space-y-2.5">
                 <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner">
                     <img id="modal-img" src="" alt="ภาพปลากัดขนาดใหญ่" class="w-full h-full object-cover">
@@ -568,21 +564,20 @@
                 <p class="text-xs text-slate-500 text-center">📸 ภาพถ่ายจากปลาตัวจริง รหัสตรงปก 100%</p>
             </div>
 
-            <!-- รายละเอียดและปุ่มสั่งซื้อผ่าน LINE -->
             <div class="md:col-span-5 flex flex-col justify-between space-y-4">
                 <div class="space-y-3.5">
                     <div>
-                        <span id="modal-category" class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">Halfmoon</span>
+                        <span id="modal-category" class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-md border border-blue-200">Halfmoon</span>
                         <h4 id="modal-thai-name" class="text-lg font-bold text-slate-900 mt-1.5">ฮาฟมูน มัสตาร์ดแก๊ส</h4>
                         <div id="modal-price" class="text-2xl sm:text-3xl font-bold text-blue-950 mt-1">฿890</div>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-center text-xs">
+                    <div class="grid grid-cols-3 gap-2 bg-blue-50/60 p-2.5 rounded-xl border border-blue-100 text-center text-xs">
                         <div>
                             <span class="text-slate-400 block">เพศ</span>
                             <strong id="modal-gender" class="text-slate-800">ผู้</strong>
                         </div>
-                        <div class="border-x border-slate-200">
+                        <div class="border-x border-blue-200/70">
                             <span class="text-slate-400 block">อายุ</span>
                             <strong id="modal-age" class="text-slate-800">4.5 เดือน</strong>
                         </div>
@@ -594,7 +589,6 @@
 
                     <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
 
-                    <!-- กล่องข้อความสั่งซื้ออัตโนมัติ -->
                     <div id="modal-order-box" class="space-y-1.5 pt-1">
                         <div class="flex items-center justify-between text-xs">
                             <span class="text-slate-500 font-medium">ข้อความสั่งซื้อ (คัดลอกให้อัตโนมัติ):</span>
@@ -604,17 +598,15 @@
                     </div>
                 </div>
 
-                <div id="modal-cta-container" class="pt-2">
-                    <!-- ปุ่มสั่งซื้อผ่าน LINE ใส่โดย JS -->
-                </div>
+                <div id="modal-cta-container" class="pt-2"></div>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Toast Notification -->
-<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2 border border-amber-400/30">
-    <i class="fa-solid fa-circle-check text-amber-400"></i>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-950 text-white text-xs sm:text-sm px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2 border border-amber-400/50">
+    <i class="fa-solid fa-circle-check text-amber-300"></i>
     <span id="toast-text">คัดลอกข้อความสั่งซื้อแล้ว! กดวางในแชท LINE ได้เลย</span>
 </div>
 
@@ -640,21 +632,19 @@
         const target = document.getElementById(`page-${pageName}`);
         if (target) target.classList.remove('hidden');
 
-        // สีปุ่มเมนู Desktop
         document.querySelectorAll('.nav-tab').forEach(btn => {
             if (btn.id === `tab-${pageName}`) {
-                btn.className = 'nav-tab px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-sm';
+                btn.className = 'nav-tab px-5 py-2 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 shadow-sm';
             } else {
-                btn.className = 'nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-slate-200 hover:text-white hover:bg-white/10 cursor-pointer';
+                btn.className = 'nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-blue-100 hover:text-white hover:bg-blue-800/60 cursor-pointer';
             }
         });
 
-        // สีปุ่มเมนู Mobile
         document.querySelectorAll('.mob-nav-tab').forEach(btn => {
             if (btn.id === `mob-tab-${pageName}`) {
                 btn.className = 'mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-bold text-center transition-all bg-amber-400 text-slate-950';
             } else {
-                btn.className = 'mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-white/10 text-slate-200';
+                btn.className = 'mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-blue-900/70 text-blue-100';
             }
         });
 
@@ -663,14 +653,14 @@
 
     function getStatusStyle(status) {
         if (status === 'จองแล้ว') return 'bg-slate-200 text-slate-600';
-        if (status === 'เกรดประกวด') return 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950';
+        if (status === 'เกรดประกวด') return 'bg-gradient-to-r from-amber-300 to-yellow-300 text-slate-950';
         return 'bg-emerald-500 text-white';
     }
 
     function createFishCardHTML(fish) {
         const isSold = fish.status === 'จองแล้ว';
         return `
-            <article class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col group">
+            <article class="betta-card bg-white rounded-3xl border border-blue-200/80 overflow-hidden shadow-sm flex flex-col group">
                 <div onclick="openFishModal('${fish.id}')" class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer">
                     <img 
                         src="${fish.image}" 
@@ -678,13 +668,13 @@
                         onerror="this.src='https://placehold.co/800x600/e2e8f0/1e3a8a?text=${fish.id}'"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isSold ? 'opacity-60 grayscale-[35%]' : ''}"
                     >
-                    <span class="absolute top-3.5 left-3.5 bg-slate-950/90 text-amber-300 border border-amber-400/30 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl shadow-sm">
+                    <span class="absolute top-3.5 left-3.5 bg-slate-950/90 text-amber-300 border border-amber-400/40 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl shadow-sm">
                         #${fish.id}
                     </span>
                     <span class="absolute top-3.5 right-3.5 text-xs font-bold px-3 py-1 rounded-full shadow-sm ${getStatusStyle(fish.status)}">
                         ${fish.status}
                     </span>
-                    <span class="absolute bottom-3 right-3 bg-slate-900/80 text-white text-xs font-medium px-2.5 py-1 rounded-lg opacity-90 group-hover:opacity-100 shadow-xs">
+                    <span class="absolute bottom-3 right-3 bg-blue-950/85 text-white text-xs font-medium px-2.5 py-1 rounded-lg opacity-90 group-hover:opacity-100 shadow-xs">
                         <i class="fa-solid fa-magnifying-glass-plus mr-1 text-amber-300"></i>ดูรูปใหญ่
                     </span>
                 </div>
@@ -692,10 +682,10 @@
                 <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1">
-                            <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">${fish.category}</span>
+                            <span class="text-xs font-bold text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-md">${fish.category}</span>
                             <span class="text-xs text-slate-500">อายุ ${fish.age} • ขนาด ${fish.size}</span>
                         </div>
-                        <h3 onclick="openFishModal('${fish.id}')" class="text-lg sm:text-xl font-bold text-slate-900 hover:text-blue-700 transition-colors cursor-pointer mt-1">
+                        <h3 onclick="openFishModal('${fish.id}')" class="text-lg sm:text-xl font-bold text-slate-900 hover:text-blue-700 transition-colors cursor-pointer mt-1.5">
                             ${fish.name}
                         </h3>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${fish.thaiName}</p>
@@ -712,7 +702,7 @@
                                 ติดจองแล้ว
                             </button>
                         ` : `
-                            <button onclick="openFishModal('${fish.id}')" class="px-5 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 cursor-pointer">
+                            <button onclick="openFishModal('${fish.id}')" class="shine-btn px-5 py-3 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95 cursor-pointer">
                                 <i class="fa-brands fa-line text-lg"></i>
                                 <span>สั่งซื้อผ่าน LINE</span>
                             </button>
@@ -740,8 +730,8 @@
             return `
                 <button onclick="filterStrains('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                     active 
-                        ? 'bg-gradient-to-r from-slate-900 to-blue-900 text-white shadow-sm' 
-                        : 'bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-900'
+                        ? 'bg-gradient-to-r from-blue-900 to-indigo-900 text-white shadow-sm' 
+                        : 'bg-blue-50 text-slate-700 hover:bg-blue-100 hover:text-blue-950'
                 }">
                     ${cat} (${count})
                 </button>
@@ -789,7 +779,7 @@
         if (isSold) {
             orderBox.classList.add('hidden');
             ctaContainer.innerHTML = `
-                <a href="${SHOP_CONFIG.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-900 text-white font-semibold text-sm flex items-center justify-center gap-2">
+                <a href="${SHOP_CONFIG.lineUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-blue-950 hover:bg-blue-900 text-white font-semibold text-sm flex items-center justify-center gap-2">
                     <i class="fa-brands fa-line text-[#06C755] text-xl"></i>
                     <span>สอบถามตัวใกล้เคียงทาง LINE</span>
                 </a>
@@ -800,7 +790,7 @@
             document.getElementById('modal-message-textarea').value = msg;
 
             ctaContainer.innerHTML = `
-                <a href="${SHOP_CONFIG.lineUrl}" target="_blank" rel="noopener noreferrer" onclick="copyOrderText()" class="w-full py-3.5 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-all">
+                <a href="${SHOP_CONFIG.lineUrl}" target="_blank" rel="noopener noreferrer" onclick="copyOrderText()" class="shine-btn w-full py-3.5 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition-all">
                     <i class="fa-brands fa-line text-xl"></i>
                     <span>คัดลอกข้อความ & เปิดแชท LINE</span>
                 </a>
