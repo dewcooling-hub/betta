@@ -191,7 +191,7 @@
                         <i class="fa-solid fa-house mr-1.5"></i>หน้าหลัก
                     </button>
                     <button onclick="switchPage('strains')" id="tab-strains" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-zinc-600 hover:text-zinc-900">
-                        <i class="fa-solid fa-fish mr-1.5"></i>สายพันธุ์ปลา
+                        <i class="fa-solid fa-fish mr-1.5"></i>สายพันธุ์ปลากัดกัด
                     </button>
                     <button onclick="switchPage('contact')" id="tab-contact" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-zinc-600 hover:text-zinc-900">
                         <i class="fa-solid fa-shield-heart mr-1.5"></i>ติดต่อและการเคลม
@@ -212,7 +212,7 @@
                     หน้าหลัก
                 </button>
                 <button onclick="switchPage('strains')" id="mob-tab-strains" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-zinc-100 text-zinc-700">
-                    สายพันธุ์ปลา
+                    สายพันธุ์ปลากัดกัด
                 </button>
                 <button onclick="switchPage('contact')" id="mob-tab-contact" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-zinc-100 text-zinc-700">
                     ติดต่อและการเคลม
@@ -247,7 +247,7 @@
                         <div class="flex flex-wrap gap-3 pt-1">
                             <button onclick="switchPage('strains')" class="px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm transition-all flex items-center gap-2 cursor-pointer">
                                 <i class="fa-solid fa-images"></i>
-                                <span>ดูสายพันธุ์ปลาทั้งหมด</span>
+                                <span>ดูสายพันธุ์ปลากัดกัดทั้งหมด</span>
                             </button>
                             <a href="#home-shipping" class="px-5 py-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold text-sm transition-all flex items-center gap-2">
                                 <i class="fa-solid fa-truck-fast text-emerald-600"></i>
@@ -370,14 +370,14 @@
         </section>
 
         <!-- =================================================================
-             PAGE 2: สายพันธุ์ปลา (แคตตาล็อกรวมปลาทั้งหมด + กรองสายพันธุ์ + เน้นรูปใหญ่)
+             PAGE 2: สายพันธุ์ปลากัด (แคตตาล็อกรวมปลาทั้งหมด + กรองสายพันธุ์ + เน้นรูปใหญ่)
              ================================================================= -->
         <section id="page-strains" class="page-section hidden space-y-8">
             <div class="bg-white rounded-3xl border border-zinc-200 p-6 sm:p-8 shadow-sm space-y-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">ALL STRAINS CATALOG</span>
-                        <h1 class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-0.5">สายพันธุ์ปลากัดทั้งหมด</h1>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-zinc-900 mt-0.5">สายพันธุ์ปลากัดกัดทั้งหมด</h1>
                         <p class="text-sm text-zinc-600 mt-1">เลือกกดกรองตามสายพันธุ์ที่ต้องการ กดที่รูปภาพเพื่อขยายดูรายละเอียดเต็มๆ</p>
                     </div>
                     <div class="text-xs text-zinc-500 bg-stone-100 px-4 py-2.5 rounded-xl border border-zinc-200">
@@ -533,7 +533,7 @@
             </div>
             <div class="flex items-center gap-4">
                 <button onclick="switchPage('home')" class="hover:text-zinc-900 cursor-pointer">หน้าหลัก</button>
-                <button onclick="switchPage('strains')" class="hover:text-zinc-900 cursor-pointer">สายพันธุ์ปลา</button>
+                <button onclick="switchPage('strains')" class="hover:text-zinc-900 cursor-pointer">สายพันธุ์ปลากัด</button>
                 <button onclick="switchPage('contact')" class="hover:text-zinc-900 cursor-pointer">ติดต่อและการเคลม</button>
             </div>
         </div>
@@ -766,7 +766,7 @@
             renderAllStrains();
         }
 
-        // แสดงปลาทั้งหมดในหน้า "สายพันธุ์ปลา"
+        // แสดงปลาทั้งหมดในหน้า "สายพันธุ์ปลากัด"
         function renderAllStrains() {
             const grid = document.getElementById('all-strains-grid');
             const list = selectedCategory === 'ทั้งหมด'
