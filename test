@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAM ROYAL BETTA | ฟาร์มปลากัดสวยงามคัดเกรด สั่งซื้อผ่าน LINE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        gallery: {
+                            bg: '#FAF8F4',
+                            ink: '#141413',
+                            muted: '#66635E',
+                            gold: '#B48A3E',
+                            goldDark: '#926E2B',
+                            emerald: '#059669',
+                            line: '#06C755',
+                            lineHover: '#05b34c'
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px -10px rgba(20, 20, 19, 0.08)',
+                        cardHover: '0 20px 35px -12px rgba(20, 20, 19, 0.14)'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gallery-bg text-gallery-ink font-sans antialiased selection:bg-amber-100 selection:text-amber-950 overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- =====================================================================
+         ⚙️ 1. ตั้งค่าร้านค้า ลิงก์ LINE และรายการปลากัดตรงนี้ (แก้แค่ส่วนนี้พอครับ!)
+         ===================================================================== -->
+    <script>
+        const SHOP_CONFIG = {
+            shopName: "SIAM ROYAL BETTA",
+            tagline: "ฟาร์มปลากัดสวยงามคัดเกรด • ถ่ายจากตัวจริง 100%",
+            
+            // 👉 ใส่ลิงก์ LINE OA หรือ LINE ส่วนตัวของคุณตรงนี้ (เช่น "https://lin.ee/xxxxxxx" หรือ "https://line.me/ti/p/xxxxxxxx")
+            lineUrl: "https://line.me/ti/p/nQpKqBILm3", 
+            
+            // 👉 ใส่ LINE ID เพื่อโชว์ให้ลูกค้าเห็นและกดคัดลอกได้
+            lineIdDisplay: "dewcooling",
+
+            // 👉 ข้อมูลติดต่อเพิ่มเติมในหน้า "ติดต่อและการเคลม"
+            facebookName: "Siam Royal Betta Farm",
+            openHours: "เปิดตอบแชททุกวัน เวลา 09.00 - 22.00 น.",
+            farmLocation: "อ.ปากเกร็ด จ.นนทบุรี (จัดส่งทั่วประเทศไทย)",
+            shippingFeeText: "ค่าจัดส่งเหมาจ่าย 60 บาททั่วประเทศ (แพ็กอัดออกซิเจนอย่างดี)",
+
+            // 👉 รายการปลากัดทั้งหมด (4 ตัวแรกจะแสดงเป็น "ตัวอย่างปลากัด" ในหน้าหลักด้วยครับ)
+            fishList: [
+                {
+                    id: "BT-01",
+                    name: "Halfmoon Mustard Gas",
+                    thaiName: "ฮาฟมูน มัสตาร์ดแก๊ส",
+                    category: "Halfmoon",
+                    price: 890,
+                    status: "เกรดประกวด", // "พร้อมส่ง" | "เกรดประกวด" | "จองแล้ว"
+                    age: "4.5 เดือน",
+                    size: "2.2 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1520990269312-a3406d38b7f4?auto=format&fit=crop&w=900&q=85",
+                    desc: "ลำตัวสีน้ำเงินเข้มตัดครีบเหลืองทองมัสตาร์ดคมชัด หางกางเต็ม 180 องศา ก้านครีบแข็งแรง คึกคักพองสู้มือดีมาก"
+                },
+                {
+                    id: "BT-02",
+                    name: "HMPK Nemo Galaxy Koi",
+                    thaiName: "ปลากัดหม้อ นีโม่กาแล็กซี่",
+                    category: "Koi / Galaxy",
+                    price: 650,
+                    status: "พร้อมส่ง",
+                    age: "4 เดือน",
+                    size: "1.8 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?auto=format&fit=crop&w=900&q=85",
+                    desc: "ลวดลายหินอ่อนสลับเกล็ดมุกกาแล็กซี่แวววาวทั่วลำตัว ฟอร์มสั้นกระชับ เครื่องใหญ่ เหมาะทั้งเลี้ยงโชว์และทำพ่อพันธุ์"
+                },
+                {
+                    id: "BT-03",
+                    name: "Super Red Crowntail",
+                    thaiName: "คราวน์เทล ซูเปอร์เรด",
+                    category: "Crowntail",
+                    price: 950,
+                    status: "เกรดประกวด",
+                    age: "5 เดือน",
+                    size: "2.1 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=85",
+                    desc: "สีแดงสดเข้มทั้งตัวตั้งแต่หัวจรดปลายหนาม หนามเรียงเส้นสวยสมมาตร แตกปลายสวยสง่างามเวลาพองสู้กระจก"
+                },
+                {
+                    id: "BT-04",
+                    name: "Royal Blue HMPK Plakat",
+                    thaiName: "ปลากัดหม้อ รอยัลบลู",
+                    category: "Plakat / HMPK",
+                    price: 590,
+                    status: "พร้อมส่ง",
+                    age: "4 เดือน",
+                    size: "1.9 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=900&q=85",
+                    desc: "เกล็ดสีน้ำเงินครามเงางามไร้ตำหนิ ฟอร์มสมส่วน กระโดงตั้งตรง ชายน้ำยาวสวย เลี้ยงง่าย แข็งแรงปราดเปรียว"
+                },
+                {
+                    id: "BT-05",
+                    name: "Copper Gold Halfmoon",
+                    thaiName: "ฮาฟมูน คอปเปอร์โกลด์",
+                    category: "Halfmoon",
+                    price: 1190,
+                    status: "จองแล้ว",
+                    age: "4.5 เดือน",
+                    size: "2.2 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1516683037151-9a17603a8dc7?auto=format&fit=crop&w=900&q=85",
+                    desc: "ประกายทองแดงเมทัลลิกสะท้อนไฟตู้ปลาโดดเด่นมาก เครื่องใหญ่กางเต็มวง ขอบหางขาวบางสวยงาม"
+                },
+                {
+                    id: "BT-06",
+                    name: "Hellboy Red HMPK",
+                    thaiName: "ปลากัดหม้อ เฮลล์บอย",
+                    category: "Plakat / HMPK",
+                    price: 750,
+                    status: "พร้อมส่ง",
+                    age: "4 เดือน",
+                    size: "1.85 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1524704796725-9fc3044a58b2?auto=format&fit=crop&w=900&q=85",
+                    desc: "สายเลือดเฮลล์บอยแท้ สีแดงเพลิงตัดหน้ากากเข้ม ดุดัน คึกคักตลอดเวลา ฟอร์มสวยพร้อมขึ้นตู้โชว์"
+                },
+                {
+                    id: "BT-07",
+                    name: "Avatar Copper Galaxy",
+                    thaiName: "อวตาร คอปเปอร์ กาแล็กซี่",
+                    category: "Koi / Galaxy",
+                    price: 1090,
+                    status: "เกรดประกวด",
+                    age: "4.5 เดือน",
+                    size: "1.9 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1571752726703-5e7d1f6a986d?auto=format&fit=crop&w=900&q=85",
+                    desc: "พื้นลำตัวสีดำสนิทตัดเกล็ดมุกฟ้าอมเขียวและทองแดงระยิบระยับ สวยสะกดตาเมื่อเปิดไฟตู้ปลา"
+                },
+                {
+                    id: "BT-08",
+                    name: "Black Orchid Crowntail",
+                    thaiName: "คราวน์เทล แบล็กออร์คิด",
+                    category: "Crowntail",
+                    price: 690,
+                    status: "พร้อมส่ง",
+                    age: "4 เดือน",
+                    size: "2.0 นิ้ว",
+                    gender: "ผู้ (Male)",
+                    image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
+                    desc: "โทนสีดำเหลือบน้ำเงินกล้วยไม้สุดคลาสสิก หนามยาวเรียงเป็นระเบียบ คึกคักพองเก่ง เลี้ยงง่าย"
+                }
+            ]
+        };
+    </script>
+    <!-- ===================================================================== -->
+
+    <!-- ==================== 2. TOP NAVIGATION BAR (สลับ 3 หน้าหลัก) ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <button onclick="switchPage('home')" class="flex items-center gap-3 text-left group cursor-pointer">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gallery-ink text-amber-300 flex items-center justify-center shadow-xs group-hover:bg-gallery-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-fish-fins text-lg"></i>
+                    </div>
+                    <div>
+                        <span id="nav-shop-name" class="font-bold text-base sm:text-xl tracking-tight text-gallery-ink block leading-none">
+                            SIAM ROYAL BETTA
+                        </span>
+                        <span id="nav-tagline" class="text-[11px] sm:text-xs text-gallery-muted block mt-1">
+                            ฟาร์มปลากัดสวยงามคัดเกรด
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs (3 หน้าหลัก) -->
+                <nav class="hidden md:flex items-center gap-1.5 bg-[#F2EFE9] p-1.5 rounded-2xl border border-stone-200/80">
+                    <button onclick="switchPage('home')" id="tab-home" class="nav-tab px-5 py-2 rounded-xl text-sm font-semibold transition-all bg-gallery-ink text-white shadow-xs cursor-pointer">
+                        <i class="fa-solid fa-house mr-1.5 text-amber-300"></i>หน้าหลัก
+                    </button>
+                    <button onclick="switchPage('strains')" id="tab-strains" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:text-gallery-ink cursor-pointer">
+                        <i class="fa-solid fa-fish mr-1.5"></i>สายพันธุ์ปลากัด
+                    </button>
+                    <button onclick="switchPage('contact')" id="tab-contact" class="nav-tab px-5 py-2 rounded-xl text-sm font-medium transition-all text-stone-600 hover:text-gallery-ink cursor-pointer">
+                        <i class="fa-solid fa-shield-heart mr-1.5"></i>ติดต่อและการเคลม
+                    </button>
+                </nav>
+
+                <!-- Quick LINE Button -->
+                <a id="nav-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-gallery-line hover:bg-gallery-lineHover text-white font-semibold px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow-sm transition-all active:scale-95">
+                    <i class="fa-brands fa-line text-lg sm:text-xl"></i>
+                    <span class="hidden sm:inline">แอดไลน์ร้าน</span>
+                    <span class="sm:hidden">LINE</span>
+                </a>
+            </div>
+
+            <!-- Mobile Navigation Tabs (แถบเมนูสำหรับมือถือ กดง่ายเต็มนิ้ว) -->
+            <nav class="grid grid-cols-3 gap-1.5 pb-3 md:hidden">
+                <button onclick="switchPage('home')" id="mob-tab-home" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-semibold text-center transition-all bg-gallery-ink text-white">
+                    หน้าหลัก
+                </button>
+                <button onclick="switchPage('strains')" id="mob-tab-strains" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-[#F2EFE9] text-stone-700">
+                    สายพันธุ์ปลากัด
+                </button>
+                <button onclick="switchPage('contact')" id="mob-tab-contact" class="mob-nav-tab py-2.5 px-2 rounded-xl text-xs font-medium text-center transition-all bg-[#F2EFE9] text-stone-700">
+                    ติดต่อและการเคลม
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- =================================================================
+             PAGE 1: หน้าหลัก (แบนเนอร์ + ตัวอย่างปลา + วิธีจัดส่ง)
+             ================================================================= -->
+        <section id="page-home" class="page-section space-y-12 sm:space-y-16">
+            
+            <!-- 1.1 แบนเนอร์ต้อนรับสั้นๆ เน้นภาพปลากัดสวยงาม -->
+            <div class="bg-white rounded-3xl border border-stone-200/90 overflow-hidden shadow-soft">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                    <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-gallery-goldDark text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            พร้อมส่งทั่วประเทศ • รับประกันระหว่างขนส่ง 100%
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl font-bold text-gallery-ink leading-tight">
+                            ปลากัดสวยงามคัดเกรด <br>
+                            <span class="text-gallery-gold">ภาพถ่ายจากตัวจริงทุกตัว</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-gallery-muted leading-relaxed">
+                            เลือกชมรูปภาพขนาดใหญ่ชัดเจน มีรหัสกำกับทุกตัว ถูกใจตัวไหนกดปุ่มสั่งซื้อผ่าน LINE ได้ทันที ไม่ต้องสมัครสมาชิก
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <button onclick="switchPage('strains')" class="px-6 py-3.5 rounded-xl bg-gallery-ink hover:bg-stone-800 text-white font-semibold text-sm transition-all flex items-center gap-2 shadow-xs cursor-pointer">
+                                <i class="fa-solid fa-images text-amber-300"></i>
+                                <span>ดูสายพันธุ์ปลากัดทั้งหมด</span>
+                            </button>
+                            <a href="#home-shipping" class="px-5 py-3.5 rounded-xl bg-[#F5F2EC] hover:bg-stone-200/80 text-gallery-ink font-semibold text-sm transition-all flex items-center gap-2 border border-stone-200/70">
+                                <i class="fa-solid fa-truck-fast text-emerald-600"></i>
+                                <span>ดูวิธีจัดส่ง</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- รูปภาพไฮไลต์ขนาดใหญ่ -->
+                    <div class="lg:col-span-6 relative h-64 sm:h-80 lg:h-[420px] bg-stone-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1520990269312-a3406d38b7f4?auto=format&fit=crop&w=1000&q=85" 
+                            alt="ปลากัดสวยงามเกรดคัด" 
+                            onerror="this.src='https://placehold.co/900x600/141413/f5d08a?text=SIAM+ROYAL+BETTA'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 right-4 bg-gallery-ink/85 backdrop-blur-xs text-amber-100 text-xs px-3.5 py-2 rounded-xl border border-amber-300/25 shadow-sm">
+                            📸 ถ่ายจากปลาจริงในฟาร์ม 100%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 ส่วน "ตัวอย่างปลา" (แสดง 4 ตัวแรก เน้นรูปใหญ่) -->
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200/90 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-gallery-gold uppercase tracking-wider">FEATURED BETTA</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gallery-ink mt-0.5">ตัวอย่างปลากัดพร้อมส่ง</h2>
+                        <p class="text-sm text-gallery-muted mt-1">คลิกที่รูปภาพเพื่อขยายดูรายละเอียด หรือกดสั่งซื้อผ่าน LINE ได้เลยครับ</p>
+                    </div>
+                    <button onclick="switchPage('strains')" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-white hover:bg-gallery-ink text-gallery-ink hover:text-white border border-stone-300 text-sm font-semibold transition-colors flex items-center gap-2 shadow-2xs cursor-pointer">
+                        <span>ดูปลาทั้งหมด (<span id="total-fish-count">8</span> ตัว)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Grid ตัวอย่างปลา 4 ตัว (เน้นรูปใหญ่ 2 คอลัมน์บนจอใหญ่ / 1 คอลัมน์บนมือถือ) -->
+                <div id="home-sample-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <div class="text-center pt-2">
+                    <button onclick="switchPage('strains')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-gallery-ink text-gallery-ink hover:text-white border border-gallery-ink font-bold text-base transition-all shadow-soft cursor-pointer">
+                        ดูปลากัดทุกสายพันธุ์เพิ่มเติม <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1.3 ส่วน "วิธีจัดส่ง" -->
+            <div id="home-shipping" class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-10 shadow-soft space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#F5F2EC] text-gallery-goldDark text-xs font-bold uppercase tracking-wider border border-amber-200/70">
+                        SHIPPING & PACKING
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gallery-ink">วิธีจัดส่งและขั้นตอนการแพ็กปลา</h2>
+                    <p class="text-sm sm:text-base text-gallery-muted">มั่นใจได้ว่าปลากัดถึงมือคุณอย่างปลอดภัย แข็งแรง และสดชื่นทุกตัว</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- ขั้นตอน 1 -->
+                    <div class="p-5 rounded-2xl bg-gallery-bg border border-stone-200/80 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-gallery-ink text-amber-300 flex items-center justify-center font-bold text-lg">
+                            1
+                        </div>
+                        <h3 class="font-bold text-gallery-ink text-base">พักปลาและงดอาหาร</h3>
+                        <p class="text-sm text-gallery-muted leading-relaxed">
+                            งดอาหารล่วงหน้า 1 วันก่อนส่ง เพื่อป้องกันน้ำเสียจากของเสียระหว่างเดินทาง ทำให้ปลาปลอดภัย 100%
+                        </p>
+                    </div>
+
+                    <!-- ขั้นตอน 2 -->
+                    <div class="p-5 rounded-2xl bg-gallery-bg border border-stone-200/80 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-gallery-emerald text-white flex items-center justify-center font-bold text-lg">
+                            2
+                        </div>
+                        <h3 class="font-bold text-gallery-ink text-base">แพ็กอัดออกซิเจน 2 ชั้น</h3>
+                        <p class="text-sm text-gallery-muted leading-relaxed">
+                            ใช้น้ำหมักใบหูกวางลดความเครียด ใส่ถุงแพ็กปลาหนา 2 ชั้น อัดออกซิเจนบริสุทธิ์เต็มถุง
+                        </p>
+                    </div>
+
+                    <!-- ขั้นตอน 3 -->
+                    <div class="p-5 rounded-2xl bg-gallery-bg border border-stone-200/80 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-gallery-ink text-amber-300 flex items-center justify-center font-bold text-lg">
+                            3
+                        </div>
+                        <h3 class="font-bold text-gallery-ink text-base">กล่องกันกระแทกอย่างดี</h3>
+                        <p class="text-sm text-gallery-muted leading-relaxed">
+                            หุ้มกันกระแทกและบรรจุลงกล่องพัสดุแข็งแรง ป้องกันความร้อนและการกระแทกระหว่างขนส่ง
+                        </p>
+                    </div>
+
+                    <!-- ขั้นตอน 4 -->
+                    <div class="p-5 rounded-2xl bg-gallery-bg border border-stone-200/80 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-gallery-emerald text-white flex items-center justify-center font-bold text-lg">
+                            4
+                        </div>
+                        <h3 class="font-bold text-gallery-ink text-base">ส่งด่วน 1-2 วันถึงหน้าบ้าน</h3>
+                        <p class="text-sm text-gallery-muted leading-relaxed">
+                            จัดส่งผ่านไปรษณีย์ EMS / ขนส่งเอกชน รอบส่งวันจันทร์ - พฤหัสบดี (ไม่ติดค้างวันอาทิตย์) แจ้งเลขพัสดุทาง LINE
+                        </p>
+                    </div>
+                </div>
+
+                <!-- แถบสรุปค่าส่ง -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200/90 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 text-center sm:text-left">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0 hidden sm:flex">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gallery-ink text-sm sm:text-base" id="shipping-fee-display">ค่าจัดส่งเหมาจ่าย 60 บาททั่วประเทศ</h4>
+                            <p class="text-xs sm:text-sm text-stone-600">สั่งกี่ตัวก็ค่าส่งราคาเดียว พร้อมรับประกันการเคลม 100% หากปลาเสียหายระหว่างจัดส่ง</p>
+                        </div>
+                    </div>
+                    <button onclick="switchPage('contact')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white hover:bg-gallery-ink text-gallery-ink hover:text-white border border-stone-300 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                        อ่านเงื่อนไขการเคลม <i class="fa-solid fa-chevron-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 2: สายพันธุ์ปลากัด (แคตตาล็อกรวมปลาทั้งหมด + กรองสายพันธุ์ + เน้นรูปใหญ่)
+             ================================================================= -->
+        <section id="page-strains" class="page-section hidden space-y-8">
+            <div class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-soft space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-gallery-gold uppercase tracking-wider">ALL STRAINS CATALOG</span>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gallery-ink mt-0.5">สายพันธุ์ปลากัดทั้งหมด</h1>
+                        <p class="text-sm text-gallery-muted mt-1">เลือกกดกรองตามสายพันธุ์ที่ต้องการ กดที่รูปภาพเพื่อขยายดูรายละเอียดเต็มๆ</p>
+                    </div>
+                    <div class="text-xs text-stone-600 bg-gallery-bg px-4 py-2.5 rounded-xl border border-stone-200/80">
+                        💡 สถานะ <strong class="text-emerald-700">พร้อมส่ง</strong> / <strong class="text-amber-700">เกรดประกวด</strong> สามารถกดสั่งซื้อทาง LINE ได้ทันที
+                    </div>
+                </div>
+
+                <!-- ปุ่มกรองสายพันธุ์ -->
+                <div id="strain-filter-bar" class="flex flex-wrap items-center gap-2 pt-3 border-t border-stone-100">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Grid แสดงปลาทั้งหมด (เน้นรูปขนาดใหญ่ 2 คอลัมน์บนจอใหญ่) -->
+            <div id="all-strains-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- =================================================================
+             PAGE 3: ติดต่อและการเคลม (ช่องทางติดต่อ LINE + เงื่อนไขรับประกัน DOA)
+             ================================================================= -->
+        <section id="page-contact" class="page-section hidden space-y-8">
+            
+            <!-- 3.1 กล่องติดต่อสั่งซื้อผ่าน LINE -->
+            <div class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-10 shadow-soft">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-gallery-goldDark text-xs font-bold">
+                            CONTACT US • ติดต่อฟาร์มโดยตรง
+                        </span>
+                        <h1 class="text-2xl sm:text-4xl font-bold text-gallery-ink">ช่องทางสั่งซื้อและสอบถาม</h1>
+                        <p class="text-sm sm:text-base text-gallery-muted leading-relaxed">
+                            สามารถทักแชท LINE เพื่อแจ้งรหัสปลา ขอดูคลิปวิดีโอเพิ่มเติม หรือปรึกษาวิธีการเลี้ยงได้เลยครับ แอดมินฟาร์มตอบเองทุกแชท
+                        </p>
+
+                        <!-- ข้อมูลติดต่อ -->
+                        <div class="space-y-3 pt-2 text-sm sm:text-base">
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-gallery-bg border border-stone-200/80">
+                                <div class="w-10 h-10 rounded-xl bg-gallery-line text-white flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-brands fa-line"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <span class="text-xs text-gallery-muted block">LINE ID ร้าน</span>
+                                    <strong id="contact-line-id" class="text-gallery-ink font-bold text-base sm:text-lg">@siamroyalbetta</strong>
+                                </div>
+                                <button onclick="copyLineId()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-gallery-ink text-stone-800 hover:text-white border border-stone-300 text-xs font-semibold transition-colors cursor-pointer">
+                                    <i class="fa-regular fa-copy mr-1"></i>คัดลอก ID
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-2xl bg-gallery-bg border border-stone-200/80 flex items-center gap-3">
+                                    <i class="fa-solid fa-clock text-gallery-gold text-lg"></i>
+                                    <div>
+                                        <span class="text-xs text-gallery-muted block">เวลาทำการ</span>
+                                        <span id="contact-hours" class="text-sm font-semibold text-gallery-ink">09.00 - 22.00 น. ทุกวัน</span>
+                                    </div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-gallery-bg border border-stone-200/80 flex items-center gap-3">
+                                    <i class="fa-solid fa-location-dot text-gallery-gold text-lg"></i>
+                                    <div>
+                                        <span class="text-xs text-gallery-muted block">ที่ตั้งฟาร์ม</span>
+                                        <span id="contact-location" class="text-sm font-semibold text-gallery-ink">อ.ปากเกร็ด จ.นนทบุรี</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่มแอดไลน์ขนาดใหญ่ -->
+                    <div class="lg:col-span-5 bg-gallery-ink text-white rounded-3xl p-6 sm:p-8 text-center space-y-5 border border-stone-800">
+                        <div class="w-16 h-16 rounded-2xl bg-gallery-line text-white flex items-center justify-center text-4xl mx-auto shadow-lg">
+                            <i class="fa-brands fa-line"></i>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h2 class="text-xl font-bold">แชทสั่งซื้อผ่าน LINE ทันที</h2>
+                            <p class="text-xs sm:text-sm text-stone-300">กดปุ่มด้านล่างเพื่อเปิดแอป LINE และเริ่มพูดคุยกับทางฟาร์มได้เลย</p>
+                        </div>
+                        <a id="contact-big-line-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-gallery-line hover:bg-gallery-lineHover text-white font-bold text-base sm:text-lg shadow-lg flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02]">
+                            <i class="fa-brands fa-line text-2xl"></i>
+                            <span>เปิดแชท LINE ร้าน</span>
+                        </a>
+                        <p class="text-xs text-stone-400">
+                            Facebook: <span id="contact-fb-name" class="text-amber-200">Siam Royal Betta Farm</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.2 กรอบเงื่อนไข "การรับประกันและการเคลมสินค้า (DOA)" -->
+            <div class="bg-white rounded-3xl border border-stone-300 p-6 sm:p-10 shadow-soft space-y-6">
+                <div class="flex items-start gap-4 border-b border-stone-200/80 pb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-gallery-emerald text-white flex items-center justify-center text-2xl shrink-0">
